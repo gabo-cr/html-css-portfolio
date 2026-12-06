@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="./assets/css/footer.css">
     <link rel="stylesheet" href="./assets/css/home.css">
     <script src="./assets/js/navigation.js" defer></script>
+    <script src="./assets/js/project-screenshots.js" defer></script>
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -52,8 +53,8 @@
         <nav class="nav" id="primary-navigation" aria-label="Principal">
             <ul class="menu">
                 <li><a href="#description">Inicio</a></li>
+                <li><a href="#projects">Proyectos destacados</a></li>
                 <li><a href="#skills">Habilidades</a></li>
-                <li><a href="#projects">Proyectos</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
             <ul class="language-menu">
@@ -93,6 +94,114 @@
                 </figure>
             </div>
         </div>
+        <section id="projects" aria-labelledby="projects-title" tabindex="-1">
+            <div class="section-content">
+                <h2 class="section-title" id="projects-title">Proyectos destacados</h2>
+                <div class="project-list">
+                    <article class="project-entry" id="project-bordalo-app" aria-labelledby="project-bordalo-app-title">
+                        <p class="project-category">Proyecto independiente · Gestión empresarial</p>
+                        <h3 class="project-title" id="project-bordalo-app-title">Bórdalo — Sistema de gestión de órdenes de trabajo</h3>
+                        <p class="project-description">Desarrollo autónomo de una aplicación para gestionar órdenes de trabajo, pagos y reportes de ventas. Responsable de la arquitectura, el modelado de datos, la lógica de negocio y el despliegue en producción. Actualmente en evolución mediante desarrollo asistido por IA.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>PostgreSQL</li>
+                            <li>Linux</li>
+                            <li>Nginx</li>
+                            <li>Gunicorn</li>
+                            <li>DigitalOcean</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a class="project-link" href="./assets/images/projects/bordalo-ordenes.webp" data-project-screenshot data-image-alt="Captura de Bórdalo — Sistema de gestión de órdenes de trabajo" data-image-width="668" data-image-height="409" aria-label="Ver captura del proyecto: Bórdalo — Sistema de gestión de órdenes de trabajo">Ver captura del proyecto</a>
+                        </div>
+                    </article>
+                    <article class="project-entry" id="project-la-bitcoinera" aria-labelledby="project-la-bitcoinera-title">
+                        <p class="project-category">Proyecto profesional · Fintech</p>
+                        <h3 class="project-title" id="project-la-bitcoinera-title">La Bitcoinera — Plataforma de compra de Bitcoin</h3>
+                        <p class="project-description">Desarrollo desde cero de una aplicación para la compra de Bitcoin, integrando servicios externos para transferencias y órdenes de compra en un exchange. Implementación de autenticación de doble factor y despliegue en servidores independientes.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>PostgreSQL</li>
+                            <li>REST APIs</li>
+                            <li>Linux</li>
+                            <li>Nginx</li>
+                            <li>Gunicorn</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a class="project-link" href="./assets/images/projects/labitcoinera.webp" data-project-screenshot data-image-alt="Captura de La Bitcoinera — Plataforma de compra de Bitcoin" data-image-width="670" data-image-height="427" aria-label="Ver captura del proyecto: La Bitcoinera — Plataforma de compra de Bitcoin">Ver captura del proyecto</a>
+                            <a class="project-link" href="https://comprarbtc.labitcoinera.com/" target="_blank" rel="noopener noreferrer" aria-label="Ver el sitio: La Bitcoinera — Plataforma de compra de Bitcoin (se abre en una pestaña nueva)">Ver el sitio</a>
+                        </div>
+                    </article>
+                    <article class="project-entry" id="project-digital-banking" aria-labelledby="project-digital-banking-title">
+                        <p class="project-category">Proyecto profesional · Banca</p>
+                        <h3 class="project-title" id="project-digital-banking-title">Modernización de banca digital</h3>
+                        <p class="project-description">Participación en la modernización de la plataforma digital de uno de los principales bancos de Honduras. Desarrollo de funcionalidades frontend, integración de APIs, lógica de negocio y componentes reutilizables con pruebas automatizadas.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>React</li>
+                            <li>JavaScript</li>
+                            <li>Vite</li>
+                            <li>Redux</li>
+                            <li>Microfrontends</li>
+                            <li>Vitest</li>
+                            <li>Storybook</li>
+                        </ul>
+                    </article>
+                    <article class="project-entry" id="project-facial-recognition" aria-labelledby="project-facial-recognition-title">
+                        <p class="project-category">Proyecto profesional · IA aplicada</p>
+                        <h3 class="project-title" id="project-facial-recognition-title">Prueba de concepto de reconocimiento facial</h3>
+                        <p class="project-description">Desarrollo de servicios backend para integrar una aplicación móvil, servicios bancarios y funcionalidades de reconocimiento facial. Implementación de APIs y almacenamiento y consulta de embeddings faciales mediante pgvector.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>Python</li>
+                            <li>FastAPI</li>
+                            <li>Node.js</li>
+                            <li>Express.js</li>
+                            <li>PostgreSQL</li>
+                            <li>pgvector</li>
+                        </ul>
+                    </article>
+                    <article class="project-entry" id="project-mapea" aria-labelledby="project-mapea-title">
+                        <p class="project-category">Proyecto profesional · Cartografía</p>
+                        <h3 class="project-title" id="project-mapea-title">Mapea — Plataforma de servicios geoespaciales</h3>
+                        <p class="project-description">Desarrollo de aplicaciones para clientes y back office destinadas a gestionar solicitudes de servicios de cartografía con drones. Participación en decisiones de arquitectura frontend, autenticación y desarrollo de formularios.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>Redux</li>
+                            <li>Bootstrap</li>
+                            <li>Auth0</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a class="project-link" href="./assets/images/projects/mapea-web.webp" data-project-screenshot data-image-alt="Captura de Mapea — Plataforma de servicios geoespaciales" data-image-width="1065" data-image-height="631" aria-label="Ver captura del proyecto: Mapea — Plataforma de servicios geoespaciales">Ver captura del proyecto</a>
+                            <a class="project-link" href="https://www.mapea.hn/" target="_blank" rel="noopener noreferrer" aria-label="Sitio de Mapea: Mapea — Plataforma de servicios geoespaciales (se abre en una pestaña nueva)">Sitio de Mapea</a>
+                        </div>
+                    </article>
+                    <article class="project-entry" id="project-ultrasonica" aria-labelledby="project-ultrasonica-title">
+                        <p class="project-category">Proyecto profesional · Educación</p>
+                        <h3 class="project-title" id="project-ultrasonica-title">Ultrasónica — Plataforma de formación online</h3>
+                        <p class="project-description">Desarrollo autónomo y despliegue de una plataforma para la gestión de cursos, inscripciones y pagos mediante transferencia bancaria. Migración desde un alojamiento gestionado a un VPS para resolver limitaciones de rendimiento.</p>
+                        <ul class="project-technologies" aria-label="Tecnologías" role="list">
+                            <li>WordPress</li>
+                            <li>LearnPress</li>
+                            <li>WooCommerce</li>
+                            <li>Linux</li>
+                            <li>Nginx</li>
+                            <li>PHP</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a class="project-link" href="./assets/images/projects/ultrasonica.webp" data-project-screenshot data-image-alt="Captura de Ultrasónica — Plataforma de formación online" data-image-width="670" data-image-height="420" aria-label="Ver captura del proyecto: Ultrasónica — Plataforma de formación online">Ver captura del proyecto</a>
+                            <a class="project-link" href="https://ultrasonicahn.com/" target="_blank" rel="noopener noreferrer" aria-label="Ver el sitio: Ultrasónica — Plataforma de formación online (se abre en una pestaña nueva)">Ver el sitio</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <dialog class="project-screenshot" id="project-screenshot" aria-labelledby="project-screenshot-title">
+                <div class="project-screenshot-header">
+                    <h3 id="project-screenshot-title"></h3>
+                    <button class="project-screenshot-close" type="button" autofocus>Cerrar</button>
+                </div>
+            </dialog>
+        </section>
         <section id="skills" aria-labelledby="skills-title" tabindex="-1">
             <div class="section-content">
                 <h2 class="section-title" id="skills-title">Habilidades</h2>
@@ -144,73 +253,6 @@
                             </li>
                         </ul>
                     </div>
-                </div>
-            </div>
-        </section>
-        <section id="projects" aria-labelledby="projects-title" tabindex="-1">
-            <div class="section-content">
-                <h2 class="section-title" id="projects-title">Proyectos</h2>
-                <div class="project-list">
-                    <article class="project-entry" id="project-mapea" aria-labelledby="project-mapea-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-mapea-title">Mapea</h3>
-                                <p class="project-description">Dos aplicaciones web para uso interno de Mapea, desarrolladas con Next.js (React + TypeScript), una con App router y otra con Pages router.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/mapea-web.webp" width="1065" height="631" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://www.mapea.hn/" target="_blank" aria-label="Ver el sitio: Mapea (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
-                    <article class="project-entry" id="project-bordalo-web" aria-labelledby="project-bordalo-web-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-bordalo-web-title">Sitio web de Bórdalo</h3>
-                                <p class="project-description">Sitio web desarrollado con el CMS WordPress.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/bordalo-web.webp" width="670" height="432" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://bordaloecuador.com/" target="_blank" aria-label="Ver el sitio: Sitio web de Bórdalo (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
-                    <article class="project-entry" id="project-amar-sin-orillas" aria-labelledby="project-amar-sin-orillas-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-amar-sin-orillas-title">Amar sin orillas</h3>
-                                <p class="project-description">Sitio web desarrollado con el CMS WordPress.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/amarsinorillas.webp" width="669" height="370" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://amarsinorillas.com/" target="_blank" aria-label="Ver el sitio: Amar sin orillas (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
-                    <article class="project-entry" id="project-ultrasonica" aria-labelledby="project-ultrasonica-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-ultrasonica-title">Sitio web de Ultrasónica</h3>
-                                <p class="project-description">Sitio web desarrollado con el CMS WordPress.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/ultrasonica.webp" width="670" height="420" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://ultrasonicahn.com/" target="_blank" aria-label="Ver el sitio: Sitio web de Ultrasónica (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
-                    <article class="project-entry" id="project-la-bitcoinera" aria-labelledby="project-la-bitcoinera-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-la-bitcoinera-title">Aplicación web de La Bitcoinera</h3>
-                                <p class="project-description">Aplicación web para la venta de Bitcoin en línea, desarrollada con Django. También se usó HTML, CSS, JavaScript y Bootstrap.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/labitcoinera.webp" width="670" height="427" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://comprarbtc.labitcoinera.com/" target="_blank" aria-label="Ver el sitio: Aplicación web de La Bitcoinera (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
-                    <article class="project-entry" id="project-bordalo-app" aria-labelledby="project-bordalo-app-title">
-                        <div class="project-info">
-                            <h3 class="project-title" id="project-bordalo-app-title">Aplicación web de Bórdalo</h3>
-                                <p class="project-description">Aplicación web para el manejo de órdenes de trabajo y la presentación de reportes, desarrollada con Django. También se usó HTML, CSS, JavaScript y Bootstrap.</p>
-                        </div>
-                        <img class="project-image" src="./assets/images/projects/bordalo-ordenes.webp" width="668" height="409" alt="" loading="lazy" decoding="async">
-                        <div class="project-action">
-                            <a class="project-link" href="https://bordaloecuador.com/" target="_blank" aria-label="Ver el sitio: Aplicación web de Bórdalo (se abre en una pestaña nueva)">Ver el sitio</a>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>

@@ -68,6 +68,7 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
     let activeSection = null;
     let anchorTarget = null;
+    let settledAnchorY = null;
     let frame = null;
     let settleTimer;
 
@@ -102,13 +103,21 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
     const releaseAnchor = () => {
         clearTimeout(settleTimer);
         anchorTarget = null;
+        settledAnchorY = null;
         queueUpdate();
     };
     const waitForScroll = () => {
         clearTimeout(settleTimer);
-        settleTimer = setTimeout(releaseAnchor, 180);
+        settleTimer = setTimeout(() => {
+            // The last content section and footer can share the same scroll limit.
+            // Keep the clicked section selected until the visitor scrolls again.
+            if (anchorTarget && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+                settledAnchorY = scrollY;
+            } else releaseAnchor();
+        }, 180);
     };
     const updateHashLinks = () => {
+        settledAnchorY = null;
         let target;
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
         catch { target = null; }
@@ -129,7 +138,13 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
     updateAnchorOffset();
     updateHashLinks();
     window.addEventListener('hashchange', updateHashLinks);
+    for (const link of links) {
+        link.addEventListener('click', () => {
+            if (link.hash === location.hash) updateHashLinks();
+        });
+    }
     window.addEventListener('scroll', () => {
+        if (settledAnchorY !== null && Math.abs(scrollY - settledAnchorY) > 2) releaseAnchor();
         if (anchorTarget) waitForScroll();
         queueUpdate();
     }, { passive: true });

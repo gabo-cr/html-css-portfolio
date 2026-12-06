@@ -15,48 +15,62 @@
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
-.project-entry {
+.project-list {
     display: grid;
-    grid-template-areas: 'info' 'image' 'action';
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    padding-block: var(--space-8);
-    border-top: 1px solid var(--color-rule);
+    gap: var(--space-6);
 }
-.project-info {
-    grid-area: info;
+.project-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
     min-width: 0;
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+}
+.project-category {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 #projects .project-title {
-    margin-bottom: var(--space-3);
+    margin: 0;
     font-family: 'Nunito Sans', sans-serif;
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-size: 1.2rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
 }
 .project-description {
     max-width: 62ch;
     margin: 0;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 0.95rem;
+    line-height: 1.6;
     text-align: left;
 }
-.project-image {
-    grid-area: image;
-    display: block;
-    width: 100%;
-    max-width: 440px;
-    height: auto;
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.project-action {
-    grid-area: action;
-    align-self: start;
+.project-technologies li {
+    max-width: 100%;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-control);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    line-height: 1.5;
 }
 .project-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-block: var(--space-1);
     color: var(--secondary-color);
     font-size: 0.9rem;
     font-weight: 650;
@@ -67,15 +81,71 @@
 .project-link:hover {
     color: var(--color-ink);
 }
-@media (width >= 1000px) {
-    .project-entry {
-        grid-template-areas: 'info image' 'action image';
-        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        grid-template-rows: auto 1fr;
-        column-gap: clamp(var(--space-8), 5vw, var(--space-16));
+@media (width >= 900px) {
+    .project-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .project-image {
-        max-width: 520px;
-        justify-self: end;
-    }
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+}
+.project-screenshot {
+    width: min(72rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: var(--space-4);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: var(--white);
+    color: var(--color-ink);
+    overflow: auto;
+}
+.project-screenshot::backdrop {
+    background: rgb(24 51 61 / 85%);
+}
+.project-screenshot-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+.project-screenshot-header h3 {
+    min-width: 0;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.project-screenshot-close {
+    flex: none;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--main-color);
+    border-radius: var(--radius-control);
+    background: var(--white);
+    color: var(--main-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.project-screenshot-close:hover {
+    background: var(--color-paper);
+}
+.project-screenshot-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 8rem);
+    margin-inline: auto;
+    object-fit: contain;
+}
+html.project-screenshot-open {
+    overflow: hidden;
 }
