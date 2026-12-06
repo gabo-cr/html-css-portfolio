@@ -15,12 +15,19 @@
     font-family: inherit;
 }
 #description .section-subtitle {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
     color: var(--secondary-color);
     font-size: clamp(1rem, 1.6vw, 1.15rem);
     font-weight: 650;
     line-height: 1.5;
     letter-spacing: 0;
+}
+#description .intro-tagline {
+    margin-bottom: var(--space-4);
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.45;
 }
 #description .intro-copy {
     max-width: 62ch;
@@ -38,6 +45,10 @@
     color: var(--color-muted);
 }
 .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
     margin-top: var(--space-6);
 }
 .intro-cta {
@@ -60,6 +71,13 @@
     background-color: var(--tertiary-color);
     border-color: var(--tertiary-color);
 }
+.intro-cta-secondary {
+    background-color: transparent;
+    color: var(--main-color);
+}
+.intro-cta-secondary:active {
+    color: var(--white);
+}
 @media (width < 600px) {
     #description .section-title {
         font-size: clamp(2.6rem, 9vw, 3.3rem);
@@ -67,6 +85,7 @@
 }
 @media (hover: hover) {
     .intro-cta:hover {
+        color: var(--white);
         background-color: var(--secondary-color);
         border-color: var(--secondary-color);
     }
