@@ -1,6 +1,8 @@
-const toggle = document.querySelector('.hamb');
+const disclosure = document.querySelector('.navigation-disclosure');
+const toggle = disclosure?.querySelector('summary') ?? document.querySelector('.hamb');
 const navigation = document.getElementById('primary-navigation');
-const desktop = window.matchMedia('(width > 768px)');
+const desktop = window.matchMedia(disclosure ? '(min-width: 75em)' : '(width > 768px)');
+let updateHeaderLayout = () => {};
 
 // Error pages set a base URL; keep the skip link on the current document.
 const skipLink = document.querySelector('[data-current-document]');
@@ -9,21 +11,73 @@ if (skipLink) {
 }
 
 if (toggle && navigation) {
+    const header = document.querySelector('.header');
     const openLabel = toggle.getAttribute('aria-label');
-    const setOpen = (open) => {
-        if (!open && !desktop.matches && navigation.contains(document.activeElement)) {
+    const isOpen = () => disclosure ? disclosure.open : toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = open => {
+        const next = disclosure && header.hasAttribute('data-wide') ? true : open;
+        if (!next && navigation.contains(document.activeElement)) {
             toggle.focus({ preventScroll: true });
         }
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? toggle.dataset.closeLabel : openLabel);
-        navigation.classList.toggle('is-open', open);
+        if (disclosure) {
+            disclosure.open = next;
+        } else {
+            toggle.setAttribute('aria-expanded', String(next));
+            toggle.setAttribute('aria-label', next ? toggle.dataset.closeLabel : openLabel);
+            navigation.classList.toggle('is-open', next);
+        }
     };
 
-    toggle.addEventListener('click', () => {
-        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
+    if (disclosure) {
+        // Respect a native menu opened before this deferred script became available.
+        let waitForNativeClose = disclosure.open;
+        updateHeaderLayout = () => {
+            const wide = desktop.matches && !waitForNativeClose;
+            const changed = header.hasAttribute('data-wide') !== wide;
+            const focusedToggle = document.activeElement === toggle;
+            header.toggleAttribute('data-wide', wide);
+            if (changed) setOpen(wide);
 
-    navigation.addEventListener('click', (event) => {
+            const styles = getComputedStyle(header);
+            const barHeight = wide ? header.getBoundingClientRect().height
+                : Math.max(header.querySelector('.menu-logo').getBoundingClientRect().height,
+                    toggle.getBoundingClientRect().height)
+                    + parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom)
+                    + parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth);
+            const pinned = !waitForNativeClose && barHeight <= Math.min(160, innerHeight * 0.3);
+            header.toggleAttribute('data-pinned', pinned);
+            header.style.setProperty('--header-height', `${Math.ceil(barHeight)}px`);
+            document.documentElement.style.setProperty('--anchor-offset', `${pinned ? Math.ceil(barHeight) + 16 : 16}px`);
+
+            if (wide && focusedToggle) navigation.querySelector('a')?.focus({ preventScroll: true });
+            if (!pinned && header.contains(document.activeElement)) {
+                document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            }
+        };
+        disclosure.addEventListener('toggle', () => {
+            if (!disclosure.open) waitForNativeClose = false;
+            updateHeaderLayout();
+        });
+
+        // Keep keyboard targets clear of the pinned bar; top-layer dialogs are already above it.
+        document.addEventListener('focusin', event => {
+            const target = event.target;
+            if (!header.hasAttribute('data-pinned') || header.contains(target)
+                || target.closest('.skip-link, dialog')) return;
+            const rect = target.getBoundingClientRect();
+            const bottom = header.getBoundingClientRect().bottom;
+            if (rect.bottom > 0 && rect.top < bottom + 8) {
+                window.scrollBy({ top: rect.top - bottom - 8, behavior: 'instant' });
+            }
+        });
+    } else {
+        // Preserve the existing error-page menu and its no-JavaScript fallback.
+        toggle.addEventListener('click', () => setOpen(!isOpen()));
+        navigation.dataset.collapsible = '';
+        toggle.hidden = false;
+    }
+
+    navigation.addEventListener('click', event => {
         const link = event.target.closest('a');
         if (!link) return;
         setOpen(false);
@@ -37,26 +91,22 @@ if (toggle && navigation) {
         }
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && isOpen() && !header.hasAttribute('data-wide')) {
             setOpen(false);
             toggle.focus();
         }
     });
-
-    document.addEventListener('click', (event) => {
+    document.addEventListener('click', event => {
         if (!event.target.closest('.header')) setOpen(false);
     });
-
-    document.querySelector('.header').addEventListener('focusout', (event) => {
+    header.addEventListener('focusout', event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     });
-
-    desktop.addEventListener('change', () => setOpen(false));
-
-    // Without JavaScript the navigation stays visible and usable.
-    navigation.dataset.collapsible = '';
-    toggle.hidden = false;
+    desktop.addEventListener('change', () => {
+        if (disclosure) updateHeaderLayout();
+        else setOpen(false);
+    });
 }
 
 // The single-page documents use native anchors; no content routing is needed.
@@ -129,8 +179,11 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
         } else releaseAnchor();
     };
     const updateAnchorOffset = () => {
-        const height = Math.ceil(header.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--anchor-offset', `${height + 16}px`);
+        if (disclosure) updateHeaderLayout();
+        else {
+            const height = Math.ceil(header.getBoundingClientRect().height);
+            document.documentElement.style.setProperty('--anchor-offset', `${height + 16}px`);
+        }
         queueUpdate();
     };
 

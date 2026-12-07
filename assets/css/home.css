@@ -1,6 +1,6 @@
 /* Editorial home styles are isolated from projects, skills and error pages. */
 .home-page .header {
-    position: static;
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -14,22 +14,63 @@
 }
 .home-page .menu-logo {
     flex: none;
+    display: flex;
+    align-items: center;
+    min-height: calc(2 * var(--space-6) + 2px);
 }
 .home-page .menu-logo a {
     justify-content: flex-start;
     font-size: 2.5rem;
 }
+.home-page .navigation-disclosure {
+    flex-basis: 100%;
+    min-width: 0;
+}
 .home-page .hamb {
-    margin-left: auto;
+    display: block;
+    position: absolute;
+    top: var(--space-2);
+    inset-inline-end: max(var(--page-gutter), calc((100% - var(--layout-width)) / 2));
+    margin: 0;
     padding: var(--space-6) var(--space-3);
+    list-style: none;
+}
+.home-page .hamb::marker {
+    content: '';
+}
+.home-page .hamb::-webkit-details-marker {
+    display: none;
+}
+.home-page .navigation-disclosure[open] > .hamb .hamb-line {
+    background: transparent;
+}
+.home-page .navigation-disclosure[open] > .hamb .hamb-line::before {
+    transform: rotate(-45deg);
+    top: 0;
+}
+.home-page .navigation-disclosure[open] > .hamb .hamb-line::after {
+    transform: rotate(45deg);
+    top: 0;
 }
 .home-page .nav {
-    flex-basis: 100%;
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: var(--space-4) 0 var(--space-6);
+    overflow: visible;
     background-color: var(--color-ink);
 }
-.home-page .nav[data-collapsible] {
+.home-page .menu {
+    display: block;
+}
+.home-page .header[data-pinned]:not([data-wide]) .nav {
+    position: absolute;
+    top: 100%;
     left: 0;
-    padding: var(--space-4) var(--page-gutter) var(--space-6);
+    max-height: calc(100dvh - var(--header-height));
+    padding-inline: var(--page-gutter);
+    overflow-y: auto;
     border-bottom: 1px solid var(--color-rule);
 }
 .home-page .menu a {
@@ -49,10 +90,15 @@
     text-decoration-color: var(--color-header-accent);
 }
 .home-page .language-menu {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    border: 0;
+    border-radius: 0;
     gap: var(--space-1);
     padding: var(--space-6) 0 0;
 }
 .home-page .language-menu li:first-child {
+    display: block;
     color: var(--color-header-text);
     font-size: 0.8rem;
 }
@@ -94,38 +140,47 @@
     margin-inline: auto;
     padding-block: clamp(var(--space-8), 4vw, 3.5rem);
 }
-@media (width > 768px) {
+/* Reserve the wide header's height before enhancement; the native menu stays usable without JS. */
+@media (min-width: 75em) {
     .home-page .header {
         min-height: 80px;
-        flex-wrap: nowrap;
     }
-    .home-page .nav,
-    .home-page .nav[data-collapsible],
-    .home-page .nav[data-collapsible].is-open {
-        flex-basis: auto;
-        gap: var(--space-8);
-        padding: 0;
-        border: 0;
-    }
-    .home-page .menu {
-        flex-wrap: wrap;
-        column-gap: var(--space-6);
-        row-gap: var(--space-1);
-    }
-    .home-page .language-menu {
-        flex-wrap: nowrap;
-        flex-shrink: 0;
-        padding: 0;
-        border: 0;
-        border-left: 1px solid rgb(255 255 255 / 24%);
-        border-radius: 0;
-        padding-left: var(--space-6);
-    }
-    .home-page .language-menu li:nth-child(2) a,
-    .home-page .language-menu li:nth-child(3) a {
-        padding: var(--space-2);
-        border-radius: var(--radius-control);
-    }
+}
+.home-page .header[data-wide] {
+    flex-wrap: nowrap;
+}
+.home-page .header[data-wide] .navigation-disclosure {
+    flex-basis: auto;
+    margin-inline-start: auto;
+}
+.home-page .header[data-wide] .hamb {
+    display: none;
+}
+.home-page .header[data-wide] .nav {
+    display: flex;
+    width: auto;
+    gap: var(--space-8);
+    padding: 0;
+}
+.home-page .header[data-wide] .menu {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+}
+.home-page .header[data-wide] .language-menu {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    padding: 0 0 0 var(--space-6);
+    border-left: 1px solid rgb(255 255 255 / 24%);
+}
+.home-page .header[data-wide] .language-menu li:first-child {
+    display: none;
+}
+.home-page .header[data-wide] .language-menu li:nth-child(2) a,
+.home-page .header[data-wide] .language-menu li:nth-child(3) a {
+    padding: var(--space-2);
+    border-radius: var(--radius-control);
 }
 @media (width >= 960px) {
     .intro-inner {
@@ -146,10 +201,11 @@
     }
 }
 
-/* Native anchors remain usable when the uncollapsed menu has no JavaScript. */
-.home-page .header[data-enhanced] {
+/* Pin only a header that leaves enough reading space. */
+.home-page .header[data-pinned] {
     position: sticky;
 }
-.home-page :is(main, section[id], footer[id], article[id]) {
+.home-page :is(main, section[id], footer[id], article[id]),
+.home-page :is(main, footer) :is(a, button) {
     scroll-margin-top: var(--anchor-offset, 1rem);
 }

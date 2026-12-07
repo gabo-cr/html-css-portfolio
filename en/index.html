@@ -47,26 +47,26 @@
         <div class="menu-logo">
             <a href="../en/" aria-label="Gabriel Chávez Riera — Home"><span aria-hidden="true">G</span></a>
         </div>
-        <!-- Hamburger icon -->
-        <button class="hamb" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu" data-close-label="Close menu" hidden>
-            <span class="hamb-line" aria-hidden="true"></span>
-        </button>
-        <!-- Menu -->
-        <nav class="nav" id="primary-navigation" aria-label="Main">
-            <ul class="menu">
-                <li><a href="#description">Home</a></li>
-                <li><a href="#projects">Featured Projects</a></li>
-                <li><a href="#skills">Technical Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <ul class="language-menu">
-								<li>Language:</li>
-                <li><a href="../" lang="es" hreflang="es" aria-label="Español">es</a></li>
-                <li><a href="../en/" class="active" lang="en" hreflang="en" aria-label="English" aria-current="true">en</a></li>
-            </ul>
-        </nav>
+        <details class="navigation-disclosure">
+            <summary class="hamb" aria-controls="primary-navigation" aria-label="Main menu">
+                <span class="hamb-line" aria-hidden="true"></span>
+            </summary>
+            <nav class="nav" id="primary-navigation" aria-label="Main">
+                <ul class="menu">
+                    <li><a href="#description">Home</a></li>
+                    <li><a href="#projects">Featured Projects</a></li>
+                    <li><a href="#skills">Technical Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <ul class="language-menu">
+                    <li>Language:</li>
+                    <li><a href="../" lang="es" hreflang="es" aria-label="Español">es</a></li>
+                    <li><a href="../en/" class="active" lang="en" hreflang="en" aria-label="English" aria-current="true">en</a></li>
+                </ul>
+            </nav>
+        </details>
     </header>
     <main id="main-content" tabindex="-1">
         <div class="intro">
