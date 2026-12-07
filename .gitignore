@@ -1,0 +1,9 @@
+# Editable CV sources are not published.
+*.docx
+
+# Local tooling and generated temporary files.
+.venv/
+__pycache__/
+*.py[cod]
+/tmp/
+/output/

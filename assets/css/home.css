@@ -209,3 +209,18 @@
 .home-page :is(main, footer) :is(a, button) {
     scroll-margin-top: var(--anchor-offset, 1rem);
 }
+
+/* Section focus stays semantic; reserve a quiet indicator for keyboard navigation. */
+.home-page :is(section[id], footer[id])[tabindex="-1"]:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: -2px;
+    box-shadow: none;
+}
+.home-page #contact:focus-visible {
+    outline-color: var(--color-header-accent);
+}
+.home-page :is(section[id], footer[id])[tabindex="-1"]:focus:not(:focus-visible),
+.home-page :is(section[id], footer[id])[data-pointer-focus]:focus {
+    outline: none;
+    box-shadow: none;
+}

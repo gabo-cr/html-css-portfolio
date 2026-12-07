@@ -116,6 +116,38 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
     const languages = [...navigation.querySelectorAll('.language-menu a')];
 
     const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    // A fragment in a new document can match :focus-visible even after a pointer click.
+    // Carry only that language change across the navigation; never move or blur its focus.
+    const pointerFocusKey = 'portfolio:language-pointer-focus';
+    try {
+        const destination = sessionStorage.getItem(pointerFocusKey);
+        sessionStorage.removeItem(pointerFocusKey);
+        const target = sections.find(section => '#' + section.id === location.hash);
+        if (destination === location.pathname + location.hash && target) {
+            target.dataset.pointerFocus = '';
+            const clearPointerFocus = () => {
+                target.removeAttribute('data-pointer-focus');
+                document.removeEventListener('keydown', clearPointerFocus, true);
+            };
+            target.addEventListener('blur', clearPointerFocus, { once: true });
+            document.addEventListener('keydown', clearPointerFocus, true);
+        }
+    } catch {
+        // If storage is unavailable, retain the section's accessible focus indicator.
+    }
+    for (const link of languages) {
+        link.addEventListener('click', event => {
+            if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            try {
+                sessionStorage.removeItem(pointerFocusKey);
+                if (event.detail > 0 && link.pathname !== location.pathname) {
+                    sessionStorage.setItem(pointerFocusKey, link.pathname + link.hash);
+                }
+            } catch {
+                // Language navigation remains native when storage is unavailable.
+            }
+        });
+    }
     let activeSection = null;
     let anchorTarget = null;
     let settledAnchorY = null;
