@@ -1,0 +1,86 @@
+#education {
+    padding: clamp(var(--space-8), 5vw, var(--space-16)) 0;
+    color: var(--color-ink);
+}
+#education .section-content {
+    max-width: none;
+    width: min(var(--layout-width), calc(100% - 2 * var(--page-gutter)));
+    margin-inline: auto;
+}
+#education .section-title {
+    margin-bottom: var(--space-8);
+    font-size: clamp(2rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.education-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.education-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-rule);
+}
+.education-details,
+.education-meta {
+    min-width: 0;
+}
+#education .education-degree {
+    margin: 0 0 var(--space-2);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.education-institution {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.education-location {
+    margin: var(--space-1) 0 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+.education-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+.education-period {
+    margin: 0;
+    color: var(--tertiary-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.education-status {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--radius-control);
+    color: var(--secondary-color);
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+@media (width >= 760px) {
+    .education-entry {
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(14rem, 32%));
+        column-gap: var(--space-8);
+        align-items: start;
+    }
+    .education-meta {
+        align-items: flex-end;
+        text-align: end;
+    }
+}

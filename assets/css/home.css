@@ -108,9 +108,13 @@
         border: 0;
     }
     .home-page .menu {
-        gap: var(--space-6);
+        flex-wrap: wrap;
+        column-gap: var(--space-6);
+        row-gap: var(--space-1);
     }
     .home-page .language-menu {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
         padding: 0;
         border: 0;
         border-left: 1px solid rgb(255 255 255 / 24%);
