@@ -93,7 +93,7 @@ if (document.body.classList.contains('home-page') && document.getElementById('pr
         }
         const contact = sections[sections.length - 1].getBoundingClientRect();
         // The final section may never reach the reading line on a tall screen.
-        if (contact.top <= innerHeight - Math.min(contact.height / 2, 96)) current = 'contact';
+        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && contact.top < innerHeight) current = 'contact';
         setActive(current);
     };
 
